@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const BACKGROUNDS = [
   "/backgrounds/1.jpg",
@@ -10,10 +10,11 @@ const BACKGROUNDS = [
 ];
 
 export default function Home() {
-  // Pick a random background on each render
-  const bg = useMemo(() => {
+  const [bg, setBg] = useState<string | null>(null);
+
+  useEffect(() => {
     const idx = Math.floor(Math.random() * BACKGROUNDS.length);
-    return BACKGROUNDS[idx];
+    setBg(BACKGROUNDS[idx]);
   }, []);
 
   // Quote state
@@ -44,7 +45,7 @@ export default function Home() {
       style={{
         minHeight: "100vh",
         minWidth: "100vw",
-        backgroundImage: `url(${bg})`,
+        backgroundImage: bg ? `url(${bg})` : undefined,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -54,27 +55,31 @@ export default function Home() {
       }}
     >
       {/* Overlay for quote */}
-      <div style={{
-        background: "rgba(0,0,0,0.3)",
-        borderRadius: 16,
-        padding: 40,
-        color: "#fff",
-        fontSize: 28,
-        fontWeight: 600,
-        textShadow: "0 2px 8px #0008",
-        minWidth: 400,
-        maxWidth: 600,
-        minHeight: 160,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        textAlign: "center",
-        flexDirection: "column",
-        lineHeight: 1.4,
-        wordWrap: "break-word",
-        whiteSpace: "pre-wrap",
-      }}>
-        {loading ? "Loading..." : error ? error : quote}
+      <div
+        className={!loading ? "quote-appear" : undefined}
+        style={{
+          background: "rgba(0,0,0,0.3)",
+          borderRadius: 16,
+          padding: 40,
+          color: "#fff",
+          fontSize: 28,
+          fontWeight: 600,
+          textShadow: "0 2px 8px #0008",
+          minWidth: 400,
+          maxWidth: 600,
+          minHeight: 160,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+          flexDirection: "column",
+          lineHeight: 1.4,
+          wordWrap: "break-word",
+          whiteSpace: "pre-wrap",
+          opacity: loading ? 0 : undefined,
+        }}
+      >
+        {loading ? "" : error ? error : quote}
       </div>
     </div>
   );
