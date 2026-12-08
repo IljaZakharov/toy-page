@@ -13,15 +13,23 @@ export async function POST() {
 
   try {
     const message = await client.messages.create({
-      model: "claude-sonnet-4-5-20250929",
-      max_tokens: 300,
+      model: "claude-sonnet-5-5",
+      // Sonnet 5.5 thinks by default and thinking tokens count toward max_tokens,
+      // so leave headroom; low effort keeps a short quote fast and cheap.
+      max_tokens: 4000,
+      output_config: { effort: "low" },
       messages: [
         { role: "user", content: prompt },
       ],
     });
 
-    const block = message.content[0];
-    const quote = block.type === "text" ? block.text.trim() : "No quote found.";
+    if (message.stop_reason === "refusal") {
+      return NextResponse.json({ error: "The model declined to generate a quote." }, { status: 502 });
+    }
+
+    // content[0] may be a thinking block now — pick the text block explicitly.
+    const textBlock = message.content.find((b) => b.type === "text");
+    const quote = textBlock ? textBlock.text.trim() : "No quote found.";
     return NextResponse.json({ quote });
   } catch (err: unknown) {
     const errorMessage = err instanceof Error ? err.message : "Unknown error";

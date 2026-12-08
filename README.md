@@ -1,22 +1,22 @@
 # Next Motivation App
 
-A Next.js application that generates motivational quotes about Saint Elizabeth Feodorovna using OpenAI's GPT API.
+A Next.js application that generates motivational quotes about Saint Elizabeth Feodorovna using the Anthropic API (Claude).
 
 ## How It Works
 
-This app generates short motivational quotes (120-150 characters) about Saint Elizabeth Feodorovna, a Russian Orthodox saint and great martyr. The app uses:
+This app generates inspirational quotes in Russian (200-300 characters) about Saint Elizabeth Feodorovna, a Russian Orthodox saint and great martyr. The app uses:
 
-- **Frontend**: Next.js 15 with React 19, TypeScript, and CSS modules
-- **Backend**: Next.js API routes that call OpenAI's GPT-3.5-turbo API
+- **Frontend**: Next.js 16 with React 19, TypeScript, and CSS modules
+- **Backend**: Next.js API routes that call Claude Sonnet 5.5 (`claude-sonnet-5-5`) via `@anthropic-ai/sdk`
 - **Styling**: Custom CSS with beautiful background images and modern UI
 
-The main functionality is in the `/api/quote` endpoint, which sends a prompt to OpenAI requesting a quote about Saint Elizabeth Feodorovna and returns it to the frontend.
+The main functionality is in the `/api/quote` endpoint, which sends a prompt to Claude requesting a quote about Saint Elizabeth Feodorovna and returns it to the frontend.
 
 ## Prerequisites
 
 - Node.js 18+ 
 - npm, yarn, pnpm, or bun
-- OpenAI API key (get one at [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys))
+- Anthropic API key (get one at [https://console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys))
 
 ## Installation
 
@@ -57,19 +57,19 @@ The main functionality is in the `/api/quote` endpoint, which sends a prompt to 
 
 1. **Copy the environment template**:
    ```bash
-   cp env.example .env
+   cp env.example .env.local
    ```
 
-2. **Edit the `.env` file** and add your OpenAI API key:
+2. **Edit the `.env.local` file** and add your Anthropic API key:
    ```bash
-   # Replace with your actual OpenAI API key
-   OPENAI_API_KEY=sk-your-actual-api-key-here
+   # Replace with your actual Anthropic API key
+   ANTHROPIC_API_KEY=sk-ant-your-actual-api-key-here
    ```
 
-3. **Get your OpenAI API key**:
-   - Go to [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+3. **Get your Anthropic API key**:
+   - Go to [https://console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys)
    - Create a new API key
-   - Copy it to your `.env` file
+   - Copy it to your `.env.local` file
 
 ## Development Mode
 
@@ -130,7 +130,7 @@ Press `Ctrl + C` in the terminal where the production server is running.
 next-motivation/
 ├── src/
 │   └── app/
-│       ├── api/quote/route.ts    # OpenAI API integration
+│       ├── api/quote/route.ts    # Anthropic API integration
 │       ├── globals.css           # Global styles
 │       ├── layout.tsx            # Root layout
 │       ├── page.module.css       # Page-specific styles
@@ -146,9 +146,9 @@ next-motivation/
 
 ### Common Issues
 
-1. **"Missing OpenAI API key" error**:
-   - Make sure you've created a `.env` file from `env.example`
-   - Verify your OpenAI API key is correct
+1. **"Missing Anthropic API key" error**:
+   - Make sure you've created a `.env.local` file from `env.example`
+   - Verify your Anthropic API key is correct
    - Restart the development server after adding the API key
 
 2. **Port 3000 already in use**:
